@@ -53,7 +53,7 @@ export const POST: APIRoute = async ({ params, request, cookies }) => {
   if (!session) return new Response("Unauthorized", { status: 401 });
 
   const body = await request.json();
-  const allowed = ["full_name", "location", "website_url", "email", "summary", "theme"];
+  const allowed = ["full_name", "location", "website_url", "email", "summary", "theme", "name", "slug"];
   const updates = Object.fromEntries(Object.entries(body).filter(([k]) => allowed.includes(k)));
 
   // Normalize the theme to a known key so an unknown value can't be persisted.

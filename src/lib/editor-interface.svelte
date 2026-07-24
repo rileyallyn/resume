@@ -237,6 +237,44 @@
       isLoading = false;
     }
   }
+  async function updateName(name: string) {
+    if (!selectedResume) return;
+    selectedResume.name = name;
+    isLoading = true;
+    try {
+      const res = await fetch(`/api/resumes/${selectedResume.id}`, {
+        method: "POST",
+        body: JSON.stringify({ name })
+      });
+      if (res.ok) {
+        const match = resumes.find((r: any) => r.id === selectedResume.id);
+        if (match) match.name = name;
+      } else {
+        showAlert("Failed to update name: " + (await res.text()));
+      }
+    } finally {
+      isLoading = false;
+    }
+  }
+  async function updateSlug(slug: string) {
+    if (!selectedResume) return;
+    selectedResume.slug = slug;
+    isLoading = true;
+    try {
+      const res = await fetch(`/api/resumes/${selectedResume.id}`, {
+        method: "POST",
+        body: JSON.stringify({ slug })
+      });
+      if (res.ok) {
+        const match = resumes.find((r: any) => r.id === selectedResume.id);
+        if (match) match.slug = slug;
+      } else {
+        showAlert("Failed to update slug: " + (await res.text()));
+      }
+    } finally {
+      isLoading = false;
+    }
+  }
 
   function reorderItems(sectionId: string, newItems: any[]) {
     const section = selectedResume.sections.find((s: any) => s.id === sectionId);
@@ -343,6 +381,8 @@
             theme={selectedResume.theme ?? DEFAULT_THEME}
             {themeOptions}
             onThemeChange={changeTheme}
+            onNameChange={updateName}
+            onSlugChange={updateSlug}
           />
 
           <div class="space-y-5 px-5 py-2 sm:px-8 sm:py-4 lg:px-10 xl:px-12">

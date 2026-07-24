@@ -1,24 +1,124 @@
 <script lang="ts">
-  const { name, slug, theme, themeOptions, onThemeChange } = $props<{
+  const { name, slug, theme, themeOptions, onThemeChange, onNameChange, onSlugChange } = $props<{
     name: string;
     slug: string;
     theme: string;
     themeOptions: { value: string; label: string }[];
     onThemeChange: (theme: string) => void;
+    onNameChange: (name: string) => void;
+    onSlugChange: (slug: string) => void;
   }>();
+
+  let editingName = $derived(name);
+  let editingSlug = $derived(slug);
+  let isEditingName = $state(false);
+  let isEditingSlug = $state(false);
+  let editingEl = $state<HTMLInputElement | null>(null);
+
+  function saveName() {
+    onNameChange(editingName);
+  }
+
+  function saveSlug() {
+    onSlugChange(editingSlug);
+  }
 </script>
 
 <div
   class="sticky top-0 z-10 flex flex-col gap-4 border-b border-zinc-200/90 bg-white/90 px-3 py-1.5 backdrop-blur-md backdrop-saturate-150 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10 dark:border-zinc-800 dark:bg-zinc-900/90"
 >
   <div class="flex min-w-0 flex-row items-center gap-2">
-    <h2 class="text-xl font-semibold tracking-tight text-balance text-zinc-900 sm:text-2xl dark:text-zinc-50">
-      {name}
-    </h2>
+    {#if isEditingName}
+      <input
+        bind:this={editingEl}
+        type="text"
+        value={editingName}
+        oninput={(e) => (editingName = (e.currentTarget as HTMLInputElement).value)}
+        onblur={() => {
+          saveName();
+          isEditingName = false;
+        }}
+        onkeydown={(e) => {
+          if (e.key === "Enter") {
+            saveName();
+            isEditingName = false;
+          }
+        }}
+        class="w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 shadow-sm transition hover:border-zinc-300 focus-visible:ring-2 focus-visible:ring-violet-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 dark:focus-visible:ring-offset-zinc-900"
+      />
+    {:else}
+      <button
+        class="group inline-flex items-center gap-x-2 rounded-md p-1 text-xl font-semibold tracking-tight text-balance text-zinc-900 hover:bg-zinc-100 sm:text-2xl dark:text-zinc-50 dark:hover:bg-zinc-800"
+        onclick={() => {
+          isEditingName = true;
+          setTimeout(() => editingEl?.focus(), 0);
+        }}
+      >
+        {name}
+        <!-- pencil icon -->
+        <svg
+          class="hidden h-3.5 w-3.5 text-zinc-400 group-hover:block group-hover:text-zinc-600 dark:group-hover:text-zinc-400"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16.862 4.487l1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.5M18 4.5l2.75 2.75M4.5 18l-2.75 2.75M4 10.5l8.932-8.932"
+          />
+        </svg>
+      </button>
+    {/if}
     <p
-      class="mt-1 rounded-full bg-zinc-100 px-2 py-1 font-mono text-xs text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400"
+      class="group mt-1 rounded-full bg-zinc-100 px-2 py-1 font-mono text-xs text-zinc-500 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
     >
-      /{slug}
+      {#if isEditingSlug}
+        <input
+          bind:this={editingEl}
+          type="text"
+          value={editingSlug}
+          oninput={(e) => (editingSlug = (e.currentTarget as HTMLInputElement).value)}
+          onkeydown={(e) => {
+            if (e.key === "Enter") {
+              saveSlug();
+              isEditingSlug = false;
+            }
+          }}
+          onblur={() => {
+            saveSlug();
+            isEditingSlug = false;
+          }}
+          class="w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 shadow-sm transition hover:border-zinc-300 focus-visible:ring-2 focus-visible:ring-violet-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 dark:focus-visible:ring-offset-zinc-900"
+        />
+      {:else}
+        <button
+          class="group inline-flex items-center gap-x-2 rounded-md p-1 font-mono text-xs text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+          onclick={() => {
+            isEditingSlug = true;
+            setTimeout(() => editingEl?.focus(), 0);
+          }}
+        >
+          /{slug}
+          <!-- pencil icon -->
+          <svg
+            class="hidden h-3.5 w-3.5 text-zinc-400 group-hover:block group-hover:text-zinc-600 dark:group-hover:text-zinc-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M16.862 4.487l1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.5M18 4.5l2.75 2.75M4.5 18l-2.75 2.75M4 10.5l8.932-8.932"
+            />
+          </svg>
+        </button>
+      {/if}
     </p>
   </div>
   <div class="flex flex-wrap items-center gap-2 self-start">
