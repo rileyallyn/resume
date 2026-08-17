@@ -78,7 +78,11 @@
       });
       if (res.ok) {
         const newResume = await res.json();
-        resumes = [newResume, ...resumes];
+        // sort && keep main at the top
+        resumes = [...resumes, newResume];
+        // sort by is_base and then by alphabetical
+        resumes.sort((a: any) => a.is_base ? 1 : -1).sort((a: any, b: any) => a.name.localeCompare(b.name));
+
       } else {
         showAlert(await res.text());
       }
