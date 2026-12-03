@@ -24,7 +24,10 @@ const navLinks = [
       <div class="min-w-0">
         <p class="truncate text-xl font-mono font-bold tracking-tighter">{title}</p>
       </div>
-      <nav aria-label="Primary" class="flex items-center gap-1 rounded-xl border border-zinc-200/80 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900/80">
+      <nav
+        aria-label="Primary"
+        class="flex items-center gap-1 rounded-xl border border-zinc-200/80 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900/80"
+      >
         {
           navLinks.map((link) => {
             const isActive = activePage === link.key;

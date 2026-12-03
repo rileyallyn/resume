@@ -156,10 +156,14 @@ export function sanitizeCustomFields(raw: unknown): CustomFieldEntry[] {
     .filter((entry) => entry.label.length > 0);
 }
 
-export function sanitizeProfileUpsert(body: Record<string, unknown>, userId: string): Omit<AutofillProfile, "id" | "created_at" | "updated_at"> {
+export function sanitizeProfileUpsert(
+  body: Record<string, unknown>,
+  userId: string
+): Omit<AutofillProfile, "id" | "created_at" | "updated_at"> {
   return {
     user_id: userId,
-    default_resume_id: typeof body.default_resume_id === "string" && body.default_resume_id ? body.default_resume_id : null,
+    default_resume_id:
+      typeof body.default_resume_id === "string" && body.default_resume_id ? body.default_resume_id : null,
 
     first_name: asText(body.first_name),
     last_name: asText(body.last_name),
@@ -205,9 +209,7 @@ export function mergeCustomFields(existing: CustomFieldEntry[], incoming: Custom
 
   for (const next of incoming) {
     const normalizedLabel = next.label.trim().toLowerCase();
-    const idx = merged.findIndex(
-      (item) => item.id === next.id || item.label.trim().toLowerCase() === normalizedLabel
-    );
+    const idx = merged.findIndex((item) => item.id === next.id || item.label.trim().toLowerCase() === normalizedLabel);
 
     if (idx !== -1) {
       const current = merged[idx];

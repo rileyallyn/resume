@@ -1,13 +1,11 @@
 <script lang="ts">
   import type { EducationEntry, ExperienceEntry } from "./types";
 
-  let {
-    educationEntries = $bindable<EducationEntry[]>([]),
-    experienceEntries = $bindable<ExperienceEntry[]>([])
-  } = $props<{
-    educationEntries: EducationEntry[];
-    experienceEntries: ExperienceEntry[];
-  }>();
+  let { educationEntries = $bindable<EducationEntry[]>([]), experienceEntries = $bindable<ExperienceEntry[]>([]) } =
+    $props<{
+      educationEntries: EducationEntry[];
+      experienceEntries: ExperienceEntry[];
+    }>();
 
   const months = [
     { value: "", label: "Month" },
@@ -95,7 +93,9 @@
 
     <div class="mt-4 space-y-4">
       {#each experienceEntries as exp, idx (exp.id)}
-        <article class="rounded-xl border border-zinc-200/90 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/50">
+        <article
+          class="rounded-xl border border-zinc-200/90 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/50"
+        >
           <div class="mb-3 flex items-center justify-between">
             <span class="text-xs font-bold tracking-wide text-zinc-500 uppercase">Experience #{idx + 1}</span>
             <button
@@ -195,7 +195,9 @@
               />
             </div>
             <div class="flex items-end pb-2">
-              <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              <label
+                class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              >
                 <input type="checkbox" bind:checked={exp.is_current} class="h-4 w-4 rounded accent-violet-600" />
                 Current role
               </label>
@@ -218,7 +220,8 @@
 
       {#if experienceEntries.length === 0}
         <p class="text-xs text-zinc-500 dark:text-zinc-400">
-          No experience entries yet. Click <strong>Import from Resume</strong> above or <strong>+ Add Experience</strong>.
+          No experience entries yet. Click <strong>Import from Resume</strong> above or
+          <strong>+ Add Experience</strong>.
         </p>
       {/if}
     </div>
@@ -246,7 +249,9 @@
 
     <div class="mt-4 space-y-4">
       {#each educationEntries as edu, idx (edu.id)}
-        <article class="rounded-xl border border-zinc-200/90 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/50">
+        <article
+          class="rounded-xl border border-zinc-200/90 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/50"
+        >
           <div class="mb-3 flex items-center justify-between">
             <span class="text-xs font-bold tracking-wide text-zinc-500 uppercase">Education #{idx + 1}</span>
             <button

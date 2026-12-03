@@ -1,10 +1,7 @@
 <script lang="ts">
   import type { AutofillTokenRecord } from "./types";
 
-  const {
-    initialTokens,
-    origin
-  } = $props<{
+  const { initialTokens, origin } = $props<{
     initialTokens: AutofillTokenRecord[];
     origin: string;
   }>();
@@ -92,9 +89,11 @@
       </p>
     </div>
 
-    <div class="flex items-center gap-2 rounded-xl border border-zinc-200/90 bg-zinc-50 px-3 py-1.5 dark:border-zinc-700 dark:bg-zinc-950/60">
-      <span class="text-[11px] font-semibold uppercase tracking-wide text-zinc-400">Server URL</span>
-      <code class="text-xs font-mono text-zinc-800 dark:text-zinc-200">{origin}</code>
+    <div
+      class="flex items-center gap-2 rounded-xl border border-zinc-200/90 bg-zinc-50 px-3 py-1.5 dark:border-zinc-700 dark:bg-zinc-950/60"
+    >
+      <span class="text-[11px] font-semibold tracking-wide text-zinc-400 uppercase">Server URL</span>
+      <code class="font-mono text-xs text-zinc-800 dark:text-zinc-200">{origin}</code>
       <button
         type="button"
         onclick={() => copyText(origin, "origin")}
@@ -169,21 +168,29 @@
   </form>
 
   {#if tokens.length > 0}
-    <div class="mt-5 divide-y divide-zinc-200/70 rounded-xl border border-zinc-200/80 dark:divide-zinc-800 dark:border-zinc-800">
+    <div
+      class="mt-5 divide-y divide-zinc-200/70 rounded-xl border border-zinc-200/80 dark:divide-zinc-800 dark:border-zinc-800"
+    >
       {#each tokens as token (token.id)}
         <div class="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span class="font-semibold text-zinc-900 dark:text-zinc-100">{token.name}</span>
-              <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+              <code
+                class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+              >
                 {token.token_prefix}…
               </code>
               {#if token.revoked_at}
-                <span class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-red-700 dark:bg-red-950/60 dark:text-red-300">
+                <span
+                  class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700 uppercase dark:bg-red-950/60 dark:text-red-300"
+                >
                   Revoked
                 </span>
               {:else}
-                <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <span
+                  class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 uppercase dark:bg-emerald-950/60 dark:text-emerald-300"
+                >
                   Active
                 </span>
               {/if}

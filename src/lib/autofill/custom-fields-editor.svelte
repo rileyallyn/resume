@@ -35,9 +35,12 @@
 >
   <div class="flex items-center justify-between gap-3">
     <div>
-      <h3 class="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Custom Questions & Keyword Aliases</h3>
+      <h3 class="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+        Custom Questions & Keyword Aliases
+      </h3>
       <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-        Reusable answers for application questions (or saved automatically when you confirm new questions in the extension).
+        Reusable answers for application questions (or saved automatically when you confirm new questions in the
+        extension).
       </p>
     </div>
     <button
@@ -92,7 +95,7 @@
               value={(field.aliases ?? []).join(", ")}
               oninput={(e) => updateAliases(field, (e.currentTarget as HTMLInputElement).value)}
               placeholder="over 18, legal age, age 18"
-              class="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-2 text-xs font-mono text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+              class="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-2 font-mono text-xs text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
             />
           </div>
           <div>
@@ -123,7 +126,8 @@
 
     {#if customFields.length === 0}
       <p class="text-xs text-zinc-500 dark:text-zinc-400">
-        No custom Q&A rules yet. Add common questions (e.g. security clearance, previously employed, notice period) or save them directly from the extension when encountered.
+        No custom Q&A rules yet. Add common questions (e.g. security clearance, previously employed, notice period) or
+        save them directly from the extension when encountered.
       </p>
     {/if}
   </div>

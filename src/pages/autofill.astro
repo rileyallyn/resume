@@ -27,7 +27,6 @@ const [{ profile, persisted }, resumes, tokensResult] = await Promise.all([
     .order("created_at", { ascending: false })
 ]);
 
-
 const initialTokens = (tokensResult.data ?? []) as AutofillTokenRecord[];
 ---
 

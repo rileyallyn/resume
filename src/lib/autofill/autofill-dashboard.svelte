@@ -11,15 +11,13 @@
     resumes,
     initialTokens,
     origin
-   }: {
+  }: {
     initialProfile: AutofillProfile;
     initialPersisted: boolean;
     resumes: ResumeBranchSummary[];
     initialTokens: AutofillTokenRecord[];
     origin: string;
   } = $props();
-
-
 
   let profile = $state<AutofillProfile>($state.snapshot(initialProfile));
   let isPersisted = $state(untrack(() => initialPersisted));
@@ -108,7 +106,10 @@
   >
     <div class="flex flex-wrap items-center gap-3">
       <div>
-        <label for="default-resume-select" class="block text-[10px] font-semibold tracking-wider text-zinc-400 uppercase">
+        <label
+          for="default-resume-select"
+          class="block text-[10px] font-semibold tracking-wider text-zinc-400 uppercase"
+        >
           Default Resume Branch
         </label>
         <select
@@ -139,7 +140,9 @@
 
     <div class="flex items-center gap-3">
       {#if !isPersisted}
-        <span class="rounded-lg bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
+        <span
+          class="rounded-lg bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+        >
           Unsaved defaults
         </span>
       {/if}
@@ -175,7 +178,9 @@
     <h2 class="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Personal & Contact Info</h2>
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <div>
-        <label for="af-first-name" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">First Name</label>
+        <label for="af-first-name" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >First Name</label
+        >
         <input
           id="af-first-name"
           bind:value={profile.first_name}
@@ -191,7 +196,9 @@
         />
       </div>
       <div>
-        <label for="af-pref-name" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Preferred Name</label>
+        <label for="af-pref-name" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >Preferred Name</label
+        >
         <input
           id="af-pref-name"
           bind:value={profile.preferred_name}
@@ -227,7 +234,8 @@
         />
       </div>
       <div class="sm:col-span-2">
-        <label for="af-addr1" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Address Line 1</label>
+        <label for="af-addr1" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Address Line 1</label
+        >
         <input
           id="af-addr1"
           bind:value={profile.address_line1}
@@ -235,7 +243,8 @@
         />
       </div>
       <div>
-        <label for="af-addr2" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Address Line 2</label>
+        <label for="af-addr2" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Address Line 2</label
+        >
         <input
           id="af-addr2"
           bind:value={profile.address_line2}
@@ -252,7 +261,9 @@
         />
       </div>
       <div>
-        <label for="af-state" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">State / Province</label>
+        <label for="af-state" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >State / Province</label
+        >
         <input
           id="af-state"
           bind:value={profile.state}
@@ -261,7 +272,9 @@
         />
       </div>
       <div>
-        <label for="af-zip" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Postal / ZIP Code</label>
+        <label for="af-zip" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >Postal / ZIP Code</label
+        >
         <input
           id="af-zip"
           bind:value={profile.postal_code}
@@ -286,7 +299,9 @@
     <h2 class="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Links & Online Profiles</h2>
     <div class="mt-4 grid gap-4 sm:grid-cols-2">
       <div>
-        <label for="af-linkedin" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">LinkedIn URL</label>
+        <label for="af-linkedin" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >LinkedIn URL</label
+        >
         <input
           id="af-linkedin"
           type="url"
@@ -306,7 +321,9 @@
         />
       </div>
       <div>
-        <label for="af-website" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Personal Website</label>
+        <label for="af-website" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >Personal Website</label
+        >
         <input
           id="af-website"
           type="url"
@@ -315,7 +332,9 @@
         />
       </div>
       <div>
-        <label for="af-portfolio" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Portfolio / Other URL</label>
+        <label for="af-portfolio" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >Portfolio / Other URL</label
+        >
         <input
           id="af-portfolio"
           type="url"
@@ -433,7 +452,9 @@
   <section
     class="rounded-2xl border border-zinc-200/80 bg-white/80 p-5 shadow-sm ring-1 ring-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-900/75 dark:ring-white/10"
   >
-    <h2 class="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Voluntary Self-Identification (EEO)</h2>
+    <h2 class="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+      Voluntary Self-Identification (EEO)
+    </h2>
     <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
       Optional. Leave blank to skip EEO fields, or choose your preferred defaults.
     </p>
@@ -448,7 +469,9 @@
         />
       </div>
       <div>
-        <label for="af-eeo-race" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Race / Ethnicity</label>
+        <label for="af-eeo-race" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >Race / Ethnicity</label
+        >
         <input
           id="af-eeo-race"
           bind:value={profile.eeo_race_ethnicity}
@@ -457,7 +480,9 @@
         />
       </div>
       <div>
-        <label for="af-eeo-vet" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Veteran Status</label>
+        <label for="af-eeo-vet" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >Veteran Status</label
+        >
         <input
           id="af-eeo-vet"
           bind:value={profile.eeo_veteran_status}
@@ -466,7 +491,9 @@
         />
       </div>
       <div>
-        <label for="af-eeo-dis" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase">Disability Status</label>
+        <label for="af-eeo-dis" class="mb-1 block text-[11px] font-semibold text-zinc-500 uppercase"
+          >Disability Status</label
+        >
         <input
           id="af-eeo-dis"
           bind:value={profile.eeo_disability_status}

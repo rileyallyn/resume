@@ -1,14 +1,13 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "../supabase-server";
-import { SUPABASE_SERVICE_ROLE_KEY as serviceRoleKey } from 'astro:env/server';
-import { PUBLIC_SUPABASE_URL as supabaseUrl } from 'astro:env/client';
+import { SUPABASE_SERVICE_ROLE_KEY as serviceRoleKey } from "astro:env/server";
+import { PUBLIC_SUPABASE_URL as supabaseUrl } from "astro:env/client";
 
 export interface AuthContextResult {
   userId: string;
   authMethod: "token" | "session";
   supabase: SupabaseClient;
 }
-
 
 export function createSupabaseAdminClient(): SupabaseClient {
   if (!supabaseUrl || !serviceRoleKey) {
@@ -77,10 +76,7 @@ export async function resolveAutofillAuth(context: {
       return null;
     }
 
-    await admin
-      .from("autofill_api_tokens")
-      .update({ last_used_at: new Date().toISOString() })
-      .eq("id", tokenRow.id);
+    await admin.from("autofill_api_tokens").update({ last_used_at: new Date().toISOString() }).eq("id", tokenRow.id);
 
     return {
       userId: tokenRow.user_id,

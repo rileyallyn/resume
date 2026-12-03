@@ -13,12 +13,12 @@ export default defineConfig({
     schema: {
       PUBLIC_SUPABASE_URL: envField.string({ context: "client", access: "public" }),
       PUBLIC_SUPABASE_PUBLISH_KEY: envField.string({ context: "client", access: "public" }),
-      SUPABASE_SERVICE_ROLE_KEY: envField.string({ context: "server", access: "secret"}),
-      OPENROUTER_API_KEY: envField.string({ context: "server", access: "secret" }),
+      SUPABASE_SERVICE_ROLE_KEY: envField.string({ context: "server", access: "secret" }),
+      OPENROUTER_API_KEY: envField.string({ context: "server", access: "secret" })
     }
   },
 
-vite: {
+  vite: {
     plugins: [tailwindcss()]
   }
 });
