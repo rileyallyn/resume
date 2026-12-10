@@ -1,0 +1,68 @@
+---
+import "../styles/global.css";
+import AppHeader from "../components/AppHeader.astro";
+import ThemeScript from "../components/ThemeScript.astro";
+import AutofillDashboard from "../lib/autofill/autofill-dashboard.svelte";
+import { fetchResumesList, fetchUserProfile } from "../lib/autofill/server-data";
+import type { AutofillTokenRecord } from "../lib/autofill/types";
+import { createSupabaseServerClient } from "../lib/supabase-server";
+
+const supabase = createSupabaseServerClient({ request: Astro.request, cookies: Astro.cookies });
+
+const {
+  data: { user }
+} = await supabase.auth.getUser();
+
+if (!user) {
+  return Astro.redirect("/login");
+}
+
+const [{ profile, persisted }, resumes, tokensResult] = await Promise.all([
+  fetchUserProfile(supabase, user.id),
+  fetchResumesList(supabase),
+  supabase
+    .from("autofill_api_tokens")
+    .select("id, name, token_prefix, last_used_at, revoked_at, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+]);
+
+const initialTokens = (tokensResult.data ?? []) as AutofillTokenRecord[];
+---
+
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Autofill Profile</title>
+    <ThemeScript />
+  </head>
+  <body
+    class="flex min-h-dvh flex-col antialiased text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-950 selection:bg-violet-500/25 selection:text-zinc-900 dark:selection:text-white"
+  >
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div
+        class="absolute -top-40 left-1/2 h-112 w-4xl -translate-x-1/2 rounded-full bg-linear-to-b from-violet-200/60 via-fuchsia-100/40 to-transparent blur-3xl dark:from-violet-950/50 dark:via-fuchsia-950/30 dark:to-transparent"
+      >
+      </div>
+      <div
+        class="absolute bottom-0 right-0 h-80 w-80 translate-x-1/4 translate-y-1/4 rounded-full bg-linear-to-tl from-indigo-200/50 to-transparent blur-3xl dark:from-indigo-950/40"
+      >
+      </div>
+    </div>
+
+    <AppHeader user={user} activePage="autofill" title="Autofill Profile" />
+
+    <main class="flex-1 pb-12">
+      <AutofillDashboard
+        initialProfile={profile}
+        initialPersisted={persisted}
+        {resumes}
+        {initialTokens}
+        origin={Astro.url.origin}
+        client:load
+      />
+    </main>
+  </body>
+</html>
