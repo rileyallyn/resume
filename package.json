@@ -17,7 +17,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "astro check && tsc --noEmit"
+    "typecheck": "astro check"
   },
   "lint-staged": {
     "*.{js,ts,svelte,astro}": [
